@@ -1,10 +1,16 @@
 """Project configuration."""
 
+import os
 from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parent
-DATA_DIR = Path(r"C:\Users\Manav Thakur\Desktop\PlantDoc-Dataset\train")
+DATA_DIR = Path(
+    os.getenv(
+        "PLANTDOC_DATA_DIR",
+        str(ROOT_DIR / "data" / "PlantDoc-Dataset" / "train"),
+    )
+)
 OUTPUT_DIR = ROOT_DIR / "outputs"
 
 IMG_SIZE = 224
